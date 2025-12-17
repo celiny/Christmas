@@ -220,21 +220,21 @@
 
         <div class="controls-bar">
             <label class="btn-style" title="Upload Photos">
-                <span class="btn-icon">馃摲</span> Add Memories
+                <span class="btn-icon">📷</span> Add Memories
                 <input type="file" id="file-input" multiple accept="image/*">
             </label>
 
             <button id="play-btn" class="btn-style" title="Play Default Music">
-                <span class="btn-icon">鈻?/span> BGM
+                <span class="btn-icon">▶</span> BGM
             </button>
 
             <label class="btn-style" title="Upload your own MP3">
-                <span class="btn-icon">鈾?/span> Custom Audio
+                <span class="btn-icon">♫</span> Custom Audio
                 <input type="file" id="audio-input" accept="audio/*">
             </label>
 
             <button id="hide-btn" class="btn-style" title="Hide UI (Press H)">
-                <span class="btn-icon">馃憗</span> Hide UI
+                <span class="btn-icon">👁</span> Hide UI
             </button>
         </div>
     </div>
@@ -323,7 +323,7 @@
             // Init AI Asynchronously (Non-blocking)
             initMediaPipe().catch(e => {
                 console.warn("MediaPipe failed to load, falling back to touch controls only:", e);
-                showToast("鈿狅笍 AI鎵嬪娍鍔犺浇澶辫触 (闇€瑕丠TTPS鎴栨潈闄?, 宸插惎鐢ㄨЕ灞忔ā寮?);
+                showToast("⚠️ AI手势加载失败 (需要HTTPS或权限), 已启用触屏模式");
             });
 
             animate();
@@ -401,23 +401,23 @@
                 if (sound.isPlaying) {
                     sound.pause();
                     playBtn.classList.remove('music-active');
-                    playBtn.innerHTML = '<span class="btn-icon">鈻?/span> BGM';
+                    playBtn.innerHTML = '<span class="btn-icon">▶</span> BGM';
                 } else {
                     if (!sound.buffer) {
                         // First load
-                        playBtn.innerHTML = '<span class="btn-icon">鈱?/span> Loading...';
+                        playBtn.innerHTML = '<span class="btn-icon">⌛</span> Loading...';
                         audioLoader.load(DEFAULT_AUDIO, (buffer) => {
                             sound.setBuffer(buffer);
                             sound.setLoop(true);
                             sound.setVolume(PARAMS.musicVolume);
                             sound.play();
                             playBtn.classList.add('music-active');
-                            playBtn.innerHTML = '<span class="btn-icon">鈴?/span> Pause';
+                            playBtn.innerHTML = '<span class="btn-icon">⏸</span> Pause';
                         });
                     } else {
                         sound.play();
                         playBtn.classList.add('music-active');
-                        playBtn.innerHTML = '<span class="btn-icon">鈴?/span> Pause';
+                        playBtn.innerHTML = '<span class="btn-icon">⏸</span> Pause';
                     }
                 }
             });
@@ -429,7 +429,7 @@
                 if (!file) return;
 
                 const url = URL.createObjectURL(file);
-                playBtn.innerHTML = '<span class="btn-icon">鈱?/span> Loading Custom...';
+                playBtn.innerHTML = '<span class="btn-icon">⌛</span> Loading Custom...';
 
                 if (sound.isPlaying) sound.stop();
 
@@ -439,7 +439,7 @@
                     sound.setVolume(PARAMS.musicVolume);
                     sound.play();
                     playBtn.classList.add('music-active');
-                    playBtn.innerHTML = '<span class="btn-icon">鈴?/span> Pause (Custom)';
+                    playBtn.innerHTML = '<span class="btn-icon">⏸</span> Pause (Custom)';
                 });
             });
         }
@@ -739,7 +739,7 @@
                 }
             } catch (err) {
                 console.warn("MediaPipe initialization error:", err);
-                showToast("鎽勫儚澶村惎鍔ㄥけ璐? 闇€瑕?HTTPS 鐜");
+                showToast("摄像头启动失败: 需要 HTTPS 环境");
             }
         }
 
@@ -848,11 +848,11 @@
                 if (isHidden) {
                     ui.classList.remove('ui-hidden');
                     if (gui) gui.show();
-                    document.getElementById('hide-btn').innerHTML = '<span class="btn-icon">馃憗</span> Hide UI';
+                    document.getElementById('hide-btn').innerHTML = '<span class="btn-icon">👁</span> Hide UI';
                 } else {
                     ui.classList.add('ui-hidden');
                     if (gui) gui.hide();
-                    document.getElementById('hide-btn').innerHTML = '<span class="btn-icon">馃憗</span> Show';
+                    document.getElementById('hide-btn').innerHTML = '<span class="btn-icon">👁</span> Show';
                 }
             };
 
