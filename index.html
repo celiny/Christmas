@@ -425,6 +425,7 @@
             // Setup Custom Upload
             const audioInput = document.getElementById('audio-input');
             audioInput.addEventListener('change', (e) => {
+                resumeCamera(); // Try to resume camera immediately
                 const file = e.target.files[0];
                 if (!file) return;
 
@@ -700,6 +701,7 @@
         }
 
         function handleImageUpload(e) {
+            resumeCamera(); // Try to resume camera immediately
             const files = e.target.files;
             if (!files.length) return;
             if (photoMeshGroup.children.length > 20) {
@@ -830,7 +832,20 @@
             }
         }
 
+        function resumeCamera() {
+            if (video && video.paused) {
+                video.play().catch(e => console.warn("Camera resume failed:", e));
+            }
+        }
+
         function setupEvents() {
+            // Mobile: Resume camera when switching back from other apps/file picker
+            document.addEventListener('visibilitychange', () => {
+                if (document.visibilityState === 'visible') {
+                    resumeCamera();
+                }
+            });
+
             window.addEventListener('resize', () => {
                 camera.aspect = window.innerWidth / window.innerHeight;
                 camera.updateProjectionMatrix();
